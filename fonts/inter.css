@@ -1,0 +1,65 @@
+/* Inter Font - Local System Font Stack */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: local('Inter Light'), local('Inter-Light'),
+       local('SF Pro Display Light'), local('SFProDisplay-Light'),
+       local('Segoe UI Light'), local('SegoeUI-Light'),
+       local('Roboto Light'), local('Roboto-Light'),
+       local('system-ui'), local('-apple-system');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Inter Regular'), local('Inter-Regular'),
+       local('SF Pro Display Regular'), local('SFProDisplay-Regular'),
+       local('Segoe UI Regular'), local('SegoeUI-Regular'),
+       local('Roboto Regular'), local('Roboto-Regular'),
+       local('system-ui'), local('-apple-system');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local('Inter Medium'), local('Inter-Medium'),
+       local('SF Pro Display Medium'), local('SFProDisplay-Medium'),
+       local('Segoe UI Semibold'), local('SegoeUI-Semibold'),
+       local('Roboto Medium'), local('Roboto-Medium'),
+       local('system-ui'), local('-apple-system');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local('Inter SemiBold'), local('Inter-SemiBold'),
+       local('SF Pro Display Semibold'), local('SFProDisplay-Semibold'),
+       local('Segoe UI Semibold'), local('SegoeUI-Semibold'),
+       local('Roboto Medium'), local('Roboto-Medium'),
+       local('system-ui'), local('-apple-system');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Inter Bold'), local('Inter-Bold'),
+       local('SF Pro Display Bold'), local('SFProDisplay-Bold'),
+       local('Segoe UI Bold'), local('SegoeUI-Bold'),
+       local('Roboto Bold'), local('Roboto-Bold'),
+       local('system-ui'), local('-apple-system');
+}
+
+/* Fallback font stack for better cross-platform compatibility */
+.inter-font {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}

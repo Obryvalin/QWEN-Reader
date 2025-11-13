@@ -3,14 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat Viewer</title>
+    <title>Qwen Chat Reader</title>
+    <link rel="stylesheet" href="fonts/inter.css">
+    <link rel="stylesheet" href="icons.css">
     <link rel="stylesheet" href="qwen-reader.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Chat Viewer</h1>
-        <input type="file" id="fileInput" accept=".json">
-        <div id="chatContainer" class="chat-container"></div>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="icon-svg icon-comments-svg"></i>
+                    <h1>Qwen Chat Reader</h1>
+                </div>
+                <div class="file-upload-section">
+                    <label for="fileInput" class="file-upload-btn">
+                        <i class="icon-svg icon-upload-svg"></i>
+                        <span>Choose JSON File</span>
+                    </label>
+                    <input type="file" id="fileInput" accept=".json" hidden>
+                    <div id="fileName" class="file-name"></div>
+                </div>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <div id="welcomeScreen" class="welcome-screen">
+                <div class="welcome-content">
+                    <i class="icon-svg icon-file-upload-svg icon-4x welcome-icon"></i>
+                    <h2>Welcome to Qwen Chat Reader</h2>
+                    <p>Upload a JSON chat file to view your conversation history</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="icon-svg icon-eye-svg icon-lg"></i>
+                            <span>Easy to read format</span>
+                        </div>
+                        <div class="feature">
+                            <i class="icon-svg icon-search-svg icon-lg"></i>
+                            <span>Searchable content</span>
+                        </div>
+                        <div class="feature">
+                            <i class="icon-svg icon-mobile-svg icon-lg"></i>
+                            <span>Mobile responsive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="chatContainer" class="chat-container" style="display: none;">
+                <div class="chat-header">
+                    <h3><i class="icon-svg icon-comments-svg"></i> Chat Messages</h3>
+                    <div class="chat-controls">
+                        <button id="tocBtn" class="control-btn">
+                            <i class="icon-svg icon-list-svg"></i>
+                            TOC
+                        </button>
+                        <button id="searchBtn" class="control-btn">
+                            <i class="icon-svg icon-search-svg"></i>
+                            Search
+                        </button>
+                        <button id="clearBtn" class="control-btn">
+                            <i class="icon-svg icon-trash-svg"></i>
+                            Clear
+                        </button>
+                        <button id="scrollToTopBtn" class="control-btn">
+                            <i class="icon-svg icon-arrow-up-svg"></i>
+                            Top
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Search Panel -->
+                <div id="searchPanel" class="search-panel" style="display: none;">
+                    <div class="search-input-container">
+                        <i class="icon-svg icon-search-svg search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Search messages..." class="search-input">
+                        <button id="searchClearBtn" class="search-clear-btn" style="display: none;">
+                            <i class="icon-svg icon-x-svg"></i>
+                        </button>
+                    </div>
+                    <div class="search-options">
+                        <label class="search-option">
+                            <input type="checkbox" id="caseSensitive">
+                            <span>Case sensitive</span>
+                        </label>
+                        <label class="search-option">
+                            <input type="checkbox" id="wholeWords">
+                            <span>Whole words</span>
+                        </label>
+                        <label class="search-option">
+                            <input type="checkbox" id="useRegex">
+                            <span>Regex</span>
+                        </label>
+                    </div>
+                    <div class="search-results">
+                        <span id="searchResultsCount">0 results</span>
+                        <div class="search-navigation">
+                            <button id="prevResult" class="nav-btn" disabled>
+                                <i class="icon-svg icon-arrow-up-svg"></i>
+                            </button>
+                            <button id="nextResult" class="nav-btn" disabled>
+                                <i class="icon-svg icon-arrow-down-svg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-content-wrapper">
+                    <!-- Table of Contents Sidebar -->
+                    <div id="tocSidebar" class="toc-sidebar" style="display: none;">
+                        <div class="toc-header">
+                            <h4><i class="icon-svg icon-list-svg"></i> Table of Contents</h4>
+                            <button id="tocCloseBtn" class="toc-close-btn">
+                                <i class="icon-svg icon-x-svg"></i>
+                            </button>
+                        </div>
+                        <div id="tocContent" class="toc-content">
+                            <!-- TOC items will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <div id="messagesContainer" class="messages-container"></div>
+                </div>
+            </div>
+        </main>
+        
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading chat messages...</p>
+        </div>
     </div>
 
     <script src="qwen-reader.js"></script>
